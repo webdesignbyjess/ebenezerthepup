@@ -506,12 +506,30 @@
     }
 
     .still-photos.three-up {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-rows: auto auto;
+      align-items: stretch;
     }
 
     .still-photos.three-up .still-thumb:first-child {
-      grid-column: span 2;
-      aspect-ratio: 16 / 10;
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
+    .still-photos.three-up .still-thumb:nth-child(2),
+    .still-photos.three-up .still-thumb:nth-child(3) {
+      grid-column: 2;
+      aspect-ratio: 4 / 3;
+    }
+
+    .still-photos.three-up .still-thumb:nth-child(2) {
+      grid-row: 1;
+    }
+
+    .still-photos.three-up .still-thumb:nth-child(3) {
+      grid-row: 2;
     }
 
     .still-thumb {
@@ -992,24 +1010,24 @@
               <button
                 type="button"
                 class="still-thumb"
-                data-full="assets/still-petmd-1.jpg"
-                data-caption="Pet MD: 3-In-1 Pet Balm — Open Tin Texture"
-              >
-                <img
-                  src="images/pet-balm-open-small.png"
-                  alt="Open tin of Pet MD 3-In-1 Pet Balm showing balm texture"
-                  loading="lazy"
-                />
-              </button>
-              <button
-                type="button"
-                class="still-thumb"
                 data-full="assets/still-petmd-2.jpg"
                 data-caption="Pet MD: 3-In-1 Pet Balm — Packaging"
               >
                 <img
                   src="images/pet-balm-plant-small.png"
                   alt="Closed tin of Pet MD 3-In-1 Pet Balm"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                type="button"
+                class="still-thumb"
+                data-full="assets/still-petmd-1.jpg"
+                data-caption="Pet MD: 3-In-1 Pet Balm — Open Tin Texture"
+              >
+                <img
+                  src="images/pet-balm-open-small.png"
+                  alt="Open tin of Pet MD 3-In-1 Pet Balm showing balm texture"
                   loading="lazy"
                 />
               </button>
@@ -1074,23 +1092,25 @@
         } catch {
           copyFeedback.textContent = "Email: ebenezerthepup@gmail.com";
         }
-        setTimeout(() => {
-          copyFeedback.textContent = "";
-        }, 3500);
       });
     }
 
-    // Lightbox for still photos
+    // Lightbox modal for portfolio stills
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxCaption = document.getElementById("lightboxCaption");
     const lightboxClose = document.getElementById("lightboxClose");
 
-    document.querySelectorAll(".still-thumb").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        lightboxImg.src = btn.dataset.full || "";
-        lightboxImg.alt = btn.dataset.caption || "UGC Still";
-        lightboxCaption.textContent = btn.dataset.caption || "";
+    document.querySelectorAll(".still-thumb").forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        const fullSrc = thumb.getAttribute("data-full");
+        const imgEl = thumb.querySelector("img");
+        const src = fullSrc || (imgEl ? imgEl.getAttribute("src") : "");
+        const caption = thumb.getAttribute("data-caption") || (imgEl ? imgEl.alt : "");
+
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
         lightbox.classList.add("open");
       });
     });
@@ -1100,14 +1120,20 @@
       lightboxImg.src = "";
     }
 
-    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", closeLightbox);
+    }
+
     if (lightbox) {
       lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
       });
     }
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+      if (e.key === "Escape" && lightbox && lightbox.classList.contains("open")) {
         closeLightbox();
       }
     });

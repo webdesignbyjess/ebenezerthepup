@@ -460,7 +460,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
-      align-items: start;
+      align-items: stretch;
     }
 
     .still-group {
@@ -473,6 +473,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 1.15rem;
+      height: 100%;
     }
 
     .still-photos {
@@ -480,41 +481,9 @@
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
       gap: 0.75rem;
-      align-items: stretch;
-    }
-
-    .still-photos.three-up {
-      grid-template-columns: 1.45fr 0.78fr;
-      grid-template-rows: auto auto;
-      gap: 0.75rem;
-      align-items: stretch;
-    }
-
-    .still-photos.three-up .still-thumb:first-child {
-      grid-column: 1;
-      grid-row: 1 / span 2;
-      aspect-ratio: 4 / 5;
+      flex: 1;
       height: 100%;
-    }
-
-    .still-photos.three-up .still-thumb:first-child img {
-      object-fit: cover;
-      object-position: 50% 18%;
-    }
-
-    .still-photos.three-up .still-thumb:nth-child(2),
-    .still-photos.three-up .still-thumb:nth-child(3) {
-      grid-column: 2;
-      aspect-ratio: 1 / 1;
-      height: 100%;
-    }
-
-    .still-photos.three-up .still-thumb:nth-child(2) {
-      grid-row: 1;
-    }
-
-    .still-photos.three-up .still-thumb:nth-child(3) {
-      grid-row: 2;
+      align-items: stretch;
     }
 
     .still-thumb {
@@ -525,7 +494,7 @@
       border: 0;
       padding: 0;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      height: 100%;
       min-height: 0;
     }
 
@@ -973,7 +942,7 @@
               <button
                 type="button"
                 class="still-thumb"
-                data-full="assets/still-purina-2.jpg"
+                data-full="images/eb-purina-2.jpg"
                 data-caption="Purina: Busy Bone — Treat Enjoyment"
               >
                 <img
@@ -1013,9 +982,9 @@
             </div>
           </article>
 
-          <!-- Still Set 3: Pet MD (1 wide-left vertical slot + 2 stacked right slots) -->
+          <!-- Still Set 3: Pet MD (4 slots) -->
           <article class="still-group">
-            <div class="still-photos three-up">
+            <div class="still-photos">
               <button
                 type="button"
                 class="still-thumb"
@@ -1049,6 +1018,18 @@
                 <img
                   src="images/pet-balm-open-small.png"
                   alt="Open tin of Pet MD 3-In-1 Pet Balm showing balm texture"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                type="button"
+                class="still-thumb"
+                data-full="assets/still-petmd-4.jpg"
+                data-caption="Pet MD: 3-In-1 Pet Balm — Lifestyle Shot"
+              >
+                <img
+                  src="images/pet-balm-eb-small.png"
+                  alt="Placeholder still for Pet MD 3-In-1 Pet Balm"
                   loading="lazy"
                 />
               </button>

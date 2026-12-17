@@ -305,14 +305,14 @@
     /* About Section */
     .about-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
+      grid-template-columns: 0.9fr 1.1fr;
       gap: 2.75rem;
       align-items: center;
     }
 
     .about-photos {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 1rem;
     }
 
@@ -321,7 +321,7 @@
       overflow: hidden;
       background: var(--bg-accent);
       box-shadow: var(--shadow-soft);
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 4 / 3;
     }
 
     .about-photo-card img {
@@ -339,39 +339,6 @@
     .about-copy p:last-child {
       margin-bottom: 0;
       font-weight: 600;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
-      margin-top: 1.75rem;
-    }
-
-    .stat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.95rem;
-      text-align: center;
-    }
-
-    .stat-value {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .stat-label {
-      display: block;
-      margin-top: 0.25rem;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
     }
 
     /* Goal Banner */
@@ -694,6 +661,12 @@
         width: 100%;
       }
 
+      .about-photos {
+        max-width: 520px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
       .video-grid,
       .stills-grid {
         grid-template-columns: 1fr;
@@ -709,10 +682,6 @@
 
       .nav-links {
         display: none;
-      }
-
-      .stats-row {
-        grid-template-columns: 1fr;
       }
 
       .btn {
@@ -810,21 +779,6 @@
           <p>
             Playful, expressive, and full of personality, Ebenezer brings authentic, high-energy content to every collaboration. Let's make something fun together!
           </p>
-
-          <div class="stats-row">
-            <div class="stat-box">
-              <span class="stat-value">8 Yrs</span>
-              <span class="stat-label">Puppy-Level Energy</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-value">18+</span>
-              <span class="stat-label">States &amp; Canada Visited</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-value">100%</span>
-              <span class="stat-label">Food &amp; Toy Motivated</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -975,7 +929,7 @@
                 data-caption="Nerf Dog: LED Light Up & Squeak Hex Ring — Outdoor Play"
               >
                 <img
-                  src="images/eb-stand-nerf-toy.png"
+                  src="images/eb-nerf-dog-extra-3-small.png"
                   alt="Ebenezer playing outdoors with the Nerf Dog Hex Ring"
                   loading="lazy"
                 />
@@ -987,7 +941,7 @@
                 data-caption="Nerf Dog: LED Light Up & Squeak Hex Ring — Lifestyle Shot"
               >
                 <img
-                  src="images/nerf-toy-grass.png"
+                  src="images/eb-nerf-dog-extra-4-small.png"
                   alt="Additional lifestyle still of Ebenezer with the Nerf Dog Hex Ring"
                   loading="lazy"
                 />
@@ -1033,7 +987,7 @@
                 data-caption="Purina: Busy Bone — Snack Time"
               >
                 <img
-                  src="images/eb-purina-bone-small.png"
+                  src="images/eb-purina-extra-3-small.png"
                   alt="Ebenezer enjoying a Purina Busy Bone treat indoors"
                   loading="lazy"
                 />
@@ -1045,7 +999,7 @@
                 data-caption="Purina: Busy Bone — Happy Reaction"
               >
                 <img
-                  src="images/eb-purina-small.png"
+                  src="images/eb-purina-extra-4-small.png"
                   alt="Ebenezer looking happy with Purina Busy Bone"
                   loading="lazy"
                 />
